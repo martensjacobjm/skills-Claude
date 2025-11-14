@@ -87,6 +87,69 @@ To use any skill from this repository or upload custom skills, follow the instru
 
 You can use Anthropic's pre-built skills, and upload custom skills, via the Claude API. See the [Skills API Quickstart](https://docs.claude.com/en/api/skills-guide#creating-a-skill) for more.
 
+# Auto-Activating Skills via Hooks (Claude Code)
+
+This repository now includes an **auto-activation system** that intelligently suggests skills based on your prompts and file context, eliminating the need to manually activate skills.
+
+## How It Works
+
+When you're using this repository with Claude Code, two hooks work together to automatically detect when skills are relevant:
+
+1. **skill-activation-prompt** - Analyzes your prompts and suggests matching skills before Claude responds
+2. **post-tool-use-tracker** - Monitors file edits and suggests skills based on file types
+
+### Example
+
+When you type: *"I want to create a new skill for API testing"*
+
+Claude automatically receives:
+```
+🟡 HIGH PRIORITY:
+  • skill-creator
+    Reason: keyword match, intent pattern
+```
+
+Claude then activates the `skill-creator` skill before responding to ensure the best guidance.
+
+## Setup
+
+The hooks are already configured in the `.claude/` directory:
+
+```
+.claude/
+├── hooks/
+│   ├── skill-activation-prompt.sh     # Prompt analysis hook
+│   ├── skill-activation-prompt.ts     # TypeScript implementation
+│   ├── post-tool-use-tracker.sh       # File edit tracking
+│   └── *.json                         # Hook metadata
+└── skills/
+    └── skill-rules.json               # Skill activation rules
+```
+
+For detailed documentation, see [.claude/README.md](./.claude/README.md).
+
+## Customization
+
+You can customize which skills activate by editing `.claude/skills/skill-rules.json`:
+
+```json
+{
+  "name": "skill-creator",
+  "ruleType": "suggest",
+  "enforcementLevel": "high",
+  "promptTriggers": {
+    "keywords": ["create skill", "new skill"],
+    "intentPatterns": ["(create|build).*?skill"]
+  }
+}
+```
+
+Add your own rules to enable auto-activation for custom skills!
+
+## Credits
+
+This auto-activation infrastructure is inspired by [claude-code-infrastructure-showcase](https://github.com/martensjacobjm/claude-code-infrastructure-showcase).
+
 # Creating a Basic Skill
 
 Skills are simple to create - just a folder with a `SKILL.md` file containing YAML frontmatter and instructions. You can use the **template-skill** in this repository as a starting point:

@@ -1,0 +1,6 @@
+{
+  "name": "post-tool-use-tracker",
+  "description": "Tracks file edits and suggests relevant skills based on file types and context",
+  "type": "PostToolUse",
+  "executable": "./post-tool-use-tracker.sh"
+}

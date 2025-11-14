@@ -1,0 +1,399 @@
+{
+  "$schema": "https://raw.githubusercontent.com/anthropics/claude-code/main/schemas/skill-rules.schema.json",
+  "skills": [
+    {
+      "name": "skill-creator",
+      "ruleType": "suggest",
+      "enforcementLevel": "high",
+      "promptTriggers": {
+        "keywords": [
+          "create skill",
+          "new skill",
+          "skill system",
+          "make a skill",
+          "build skill",
+          "skill template",
+          "skill structure"
+        ],
+        "intentPatterns": [
+          "(how do|explain|show me).*?skill",
+          "(create|build|make|develop).*?(skill|SKILL\\.md)",
+          "skill.*?(creation|development|building)"
+        ]
+      },
+      "fileTriggers": {
+        "pathPatterns": [
+          "**/SKILL.md"
+        ],
+        "contentPatterns": [
+          "^---\\nname:",
+          "SKILL.md"
+        ]
+      }
+    },
+    {
+      "name": "mcp-builder",
+      "ruleType": "suggest",
+      "enforcementLevel": "high",
+      "promptTriggers": {
+        "keywords": [
+          "mcp",
+          "model context protocol",
+          "mcp server",
+          "external api",
+          "context server",
+          "tool integration"
+        ],
+        "intentPatterns": [
+          "(create|build|implement).*?(mcp|context protocol)",
+          "(integrate|connect).*?(external|api|service)",
+          "mcp.*?(server|builder|integration)"
+        ]
+      },
+      "fileTriggers": {
+        "pathPatterns": [
+          "**/mcp-*.ts",
+          "**/mcp-*.js",
+          "**/server.ts"
+        ],
+        "contentPatterns": [
+          "@modelcontextprotocol",
+          "McpServer",
+          "ServerTransport"
+        ]
+      }
+    },
+    {
+      "name": "artifacts-builder",
+      "ruleType": "suggest",
+      "enforcementLevel": "high",
+      "promptTriggers": {
+        "keywords": [
+          "artifact",
+          "claude.ai artifact",
+          "react artifact",
+          "interactive component",
+          "shadcn",
+          "tailwind css"
+        ],
+        "intentPatterns": [
+          "(create|build|make).*?(artifact|interactive)",
+          "(react|component).*?artifact",
+          "artifact.*?(react|tailwind|shadcn)"
+        ]
+      },
+      "fileTriggers": {
+        "pathPatterns": [
+          "**/artifact-*.html",
+          "**/artifacts/**/*.tsx",
+          "**/artifacts/**/*.jsx"
+        ],
+        "contentPatterns": [
+          "claude.ai",
+          "artifact",
+          "shadcn/ui"
+        ]
+      }
+    },
+    {
+      "name": "webapp-testing",
+      "ruleType": "suggest",
+      "enforcementLevel": "high",
+      "promptTriggers": {
+        "keywords": [
+          "test webapp",
+          "playwright",
+          "e2e test",
+          "ui test",
+          "test application",
+          "web testing",
+          "browser test"
+        ],
+        "intentPatterns": [
+          "(test|testing).*?(webapp|web app|application|ui)",
+          "(playwright|e2e|end.to.end).*?test",
+          "(create|write|run).*?(test|spec)"
+        ]
+      },
+      "fileTriggers": {
+        "pathPatterns": [
+          "**/*.spec.ts",
+          "**/*.test.ts",
+          "**/playwright.config.ts",
+          "**/tests/**/*.ts"
+        ],
+        "contentPatterns": [
+          "playwright",
+          "@playwright/test",
+          "test\\(",
+          "expect\\("
+        ]
+      }
+    },
+    {
+      "name": "algorithmic-art",
+      "ruleType": "suggest",
+      "enforcementLevel": "medium",
+      "promptTriggers": {
+        "keywords": [
+          "generative art",
+          "algorithmic art",
+          "p5.js",
+          "flow field",
+          "particle system",
+          "creative coding",
+          "visual art"
+        ],
+        "intentPatterns": [
+          "(create|generate|make).*?(art|visual|animation)",
+          "(algorithmic|generative|creative).*?(art|coding)",
+          "p5\\.js"
+        ]
+      },
+      "fileTriggers": {
+        "pathPatterns": [
+          "**/sketch.js",
+          "**/*-art.js",
+          "**/p5-*.js"
+        ],
+        "contentPatterns": [
+          "p5.js",
+          "createCanvas",
+          "draw\\(",
+          "setup\\("
+        ]
+      }
+    },
+    {
+      "name": "canvas-design",
+      "ruleType": "suggest",
+      "enforcementLevel": "medium",
+      "promptTriggers": {
+        "keywords": [
+          "canvas design",
+          "visual design",
+          "graphic design",
+          "png design",
+          "pdf design",
+          "design philosophy"
+        ],
+        "intentPatterns": [
+          "(create|design|make).*?(visual|graphic|canvas)",
+          "design.*?(png|pdf|image)"
+        ]
+      },
+      "fileTriggers": {
+        "pathPatterns": [
+          "**/*.png",
+          "**/*.pdf",
+          "**/design-*.js"
+        ]
+      }
+    },
+    {
+      "name": "slack-gif-creator",
+      "ruleType": "suggest",
+      "enforcementLevel": "medium",
+      "promptTriggers": {
+        "keywords": [
+          "slack gif",
+          "animated gif",
+          "create gif",
+          "gif animation",
+          "slack emoji"
+        ],
+        "intentPatterns": [
+          "(create|make|generate).*?gif",
+          "slack.*?(gif|animation|emoji)",
+          "gif.*?(slack|animation)"
+        ]
+      },
+      "fileTriggers": {
+        "pathPatterns": [
+          "**/*.gif",
+          "**/gif-*.py"
+        ],
+        "contentPatterns": [
+          "imageio",
+          "PIL",
+          "Image.new"
+        ]
+      }
+    },
+    {
+      "name": "theme-factory",
+      "ruleType": "suggest",
+      "enforcementLevel": "medium",
+      "promptTriggers": {
+        "keywords": [
+          "theme",
+          "styling",
+          "color scheme",
+          "design system",
+          "css theme",
+          "style guide"
+        ],
+        "intentPatterns": [
+          "(create|apply|use).*?theme",
+          "(styling|design).*?system",
+          "theme.*?(factory|system)"
+        ]
+      },
+      "fileTriggers": {
+        "pathPatterns": [
+          "**/theme.ts",
+          "**/theme.js",
+          "**/*-theme.css"
+        ],
+        "contentPatterns": [
+          "theme",
+          "color scheme",
+          "primaryColor",
+          "backgroundColor"
+        ]
+      }
+    },
+    {
+      "name": "brand-guidelines",
+      "ruleType": "suggest",
+      "enforcementLevel": "high",
+      "promptTriggers": {
+        "keywords": [
+          "anthropic brand",
+          "brand guidelines",
+          "brand colors",
+          "typography",
+          "official styling",
+          "anthropic design"
+        ],
+        "intentPatterns": [
+          "(apply|use).*?(brand|anthropic).*?(guidelines|colors)",
+          "(brand|anthropic).*?(styling|design|typography)"
+        ]
+      }
+    },
+    {
+      "name": "internal-comms",
+      "ruleType": "suggest",
+      "enforcementLevel": "medium",
+      "promptTriggers": {
+        "keywords": [
+          "internal communication",
+          "status report",
+          "newsletter",
+          "faq",
+          "third party update",
+          "team communication",
+          "announcement"
+        ],
+        "intentPatterns": [
+          "(create|write|draft).*?(status report|newsletter|faq)",
+          "(internal|team).*?(communication|announcement|update)",
+          "(status|progress).*?report"
+        ]
+      }
+    },
+    {
+      "name": "docx",
+      "ruleType": "suggest",
+      "enforcementLevel": "high",
+      "promptTriggers": {
+        "keywords": [
+          "word document",
+          "docx",
+          "doc file",
+          "tracked changes",
+          "document comments",
+          "word formatting"
+        ],
+        "intentPatterns": [
+          "(create|edit|modify).*?(word|docx|document)",
+          "(word|docx).*?(creation|editing|formatting)",
+          "track.*?changes"
+        ]
+      },
+      "fileTriggers": {
+        "pathPatterns": [
+          "**/*.docx",
+          "**/*.doc"
+        ]
+      }
+    },
+    {
+      "name": "pdf",
+      "ruleType": "suggest",
+      "enforcementLevel": "high",
+      "promptTriggers": {
+        "keywords": [
+          "pdf",
+          "pdf extraction",
+          "merge pdf",
+          "split pdf",
+          "pdf forms",
+          "pdf manipulation"
+        ],
+        "intentPatterns": [
+          "(create|edit|extract|merge|split).*?pdf",
+          "pdf.*?(extraction|creation|merging|splitting|manipulation)"
+        ]
+      },
+      "fileTriggers": {
+        "pathPatterns": [
+          "**/*.pdf"
+        ]
+      }
+    },
+    {
+      "name": "pptx",
+      "ruleType": "suggest",
+      "enforcementLevel": "high",
+      "promptTriggers": {
+        "keywords": [
+          "powerpoint",
+          "pptx",
+          "presentation",
+          "slides",
+          "slide deck",
+          "charts in slides"
+        ],
+        "intentPatterns": [
+          "(create|make|generate).*?(powerpoint|presentation|slides)",
+          "(powerpoint|pptx).*?(creation|generation|slides)",
+          "slide.*?deck"
+        ]
+      },
+      "fileTriggers": {
+        "pathPatterns": [
+          "**/*.pptx",
+          "**/*.ppt"
+        ]
+      }
+    },
+    {
+      "name": "xlsx",
+      "ruleType": "suggest",
+      "enforcementLevel": "high",
+      "promptTriggers": {
+        "keywords": [
+          "excel",
+          "xlsx",
+          "spreadsheet",
+          "formulas",
+          "data analysis",
+          "excel formatting"
+        ],
+        "intentPatterns": [
+          "(create|edit|modify).*?(excel|spreadsheet|xlsx)",
+          "(excel|xlsx).*?(creation|formulas|analysis)",
+          "spreadsheet.*?(data|analysis)"
+        ]
+      },
+      "fileTriggers": {
+        "pathPatterns": [
+          "**/*.xlsx",
+          "**/*.xls"
+        ]
+      }
+    }
+  ]
+}

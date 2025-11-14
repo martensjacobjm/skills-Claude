@@ -1,0 +1,6 @@
+{
+  "name": "skill-activation-prompt",
+  "description": "Automatically suggests relevant skills based on user prompts and context",
+  "type": "UserPromptSubmit",
+  "executable": "./skill-activation-prompt.sh"
+}
