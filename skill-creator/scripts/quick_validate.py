@@ -44,6 +44,10 @@ def validate_skill(skill_path):
             return False, f"Name '{name}' should be hyphen-case (lowercase letters, digits, and hyphens only)"
         if name.startswith('-') or name.endswith('-') or '--' in name:
             return False, f"Name '{name}' cannot start/end with hyphen or contain consecutive hyphens"
+        # Validate skill name matches directory name
+        expected_dir_name = skill_path.name
+        if name != expected_dir_name:
+            return False, f"Skill name '{name}' does not match directory name '{expected_dir_name}'"
 
     # Extract and validate description
     desc_match = re.search(r'description:\s*(.+)', frontmatter)
@@ -52,6 +56,12 @@ def validate_skill(skill_path):
         # Check for angle brackets
         if '<' in description or '>' in description:
             return False, "Description cannot contain angle brackets (< or >)"
+        # Check for TODO placeholders
+        if 'TODO' in description or '[TODO]' in description:
+            return False, "Description contains TODO placeholder - please complete it"
+        # Check minimum length for quality
+        if len(description) < 20:
+            return False, f"Description is too short ({len(description)} chars) - should be at least 20 characters"
 
     return True, "Skill is valid!"
 
